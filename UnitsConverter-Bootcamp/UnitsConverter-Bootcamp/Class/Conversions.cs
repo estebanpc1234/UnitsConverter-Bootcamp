@@ -29,12 +29,10 @@ namespace UnitsConverter_Bootcamp.Class
             float value = Validations.ConvertStringToFloat(farenheit);
             return ((value - 32) * (5f / 9f) + 273.15f).ToString();
         }
-
         public static string ConvertKelvinToCelsius(string kelvin)
         {
             return ConvertFahrenheitToCelsius(ConvertKelvinToFahrenheit(kelvin));
         }
-
         public static string ConvertCelsiusToKelvin(string celsius)
         {
             return ConvertFahrenheitToKelvin(ConvertCelsiusToFahrenheit(celsius));
@@ -48,7 +46,7 @@ namespace UnitsConverter_Bootcamp.Class
         {
             return  (Validations.ConvertStringToFloat(meters)* 100).ToString();
         }
-        static string ConvertCentimerToMeter(string centimer)
+        static string ConvertCentimeterToMeter(string centimer)
         {
             return (Validations.ConvertStringToFloat(centimer) / 100).ToString();
         }
@@ -59,6 +57,16 @@ namespace UnitsConverter_Bootcamp.Class
         static string ConvertKilometerToMeter(string kilometer)
         {
             return (Validations.ConvertStringToFloat(kilometer) * 1000).ToString();
+        }
+        static string ConvertKilometerToCentimeter(string kilometer)
+        {
+            float value = Validations.ConvertStringToFloat(kilometer);
+            return (value * 100000).ToString();
+        }
+        static string ConvertCentimeterToKilometer(string kilometer)
+        {
+            float value = Validations.ConvertStringToFloat(kilometer);
+            return (value / 100000).ToString();
         }
         #endregion Distance
     }
