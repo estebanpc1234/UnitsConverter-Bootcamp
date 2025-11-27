@@ -3,6 +3,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using UnitsConverter_Bootcamp.Enums;
+using UnitsConverter_Bootcamp.Class;
 
 namespace UnitsConverter_Bootcamp
 {
@@ -66,8 +67,9 @@ namespace UnitsConverter_Bootcamp
                 if(firsUnitTypeNumber == 0) break;
 
                 firsUnitTypeNumber--;
-                var firsUnitType = units.GetValue(firsUnitTypeNumber);
-                var units2 = units.Where(x => x != firsUnitType);
+                var firsUnitType = units[firsUnitTypeNumber];
+                var units2 = units.ToList();
+                units2.Remove(firsUnitType);
 
                 i = 1;
                 Console.WriteLine();
@@ -84,19 +86,30 @@ namespace UnitsConverter_Bootcamp
                 if (secondUnitTypeNumber == 0) break;
 
                 secondUnitTypeNumber--;
-                var secondUnitType = units[secondUnitTypeNumber];
-
-                Console.WriteLine($"Write the amount of {firsUnitType} for convert to {secondUnitType}");
+                var secondUnitType = units2[secondUnitTypeNumber];
+                Console.WriteLine("-------------------------------------------------------------------");
+                Console.WriteLine($"     Write the amount of {firsUnitType} for convert to {secondUnitType}");
+                Console.WriteLine("--------------------------------------------------------------------\n");
+                Console.Write("Amount:");
                 string valueToConvert = Console.ReadLine()!;
+
+                UnitConversionMenu(firsUnitType, secondUnitType, valueToConvert);
             }
            
         }
 
         static void UnitConversionMenu(string firsUnitType, string SecondUnitType,string valueToConvert)
         {
-            Type conversionType = typeof(Conversion);
-            MethodInfo conversionMethod = conversionType.GetMethod($"Convert{firsUnitType}To{SecondUnitType}");
+            string methodName = $"Convert{firsUnitType}To{SecondUnitType}";
+            Type conversionType = typeof(Conversions);
+
+            MethodInfo conversionMethod = conversionType.GetMethod(methodName);
             Object result = conversionMethod.Invoke(null, new object[] {valueToConvert});
+
+            Console.Clear();
+            Console.WriteLine($"The result of convert {valueToConvert} {firsUnitType} to {SecondUnitType} is {result.ToString()}");
+            Console.ReadKey();
+
         }
     }
 }
