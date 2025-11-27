@@ -3,28 +3,39 @@ using UnitsConverter_Bootcamp.Enums;
 
 namespace UnitsConverter_Bootcamp.Class
 {
-    internal class Conversions
+    public static class Conversions
     {
 
-        string ConvertFarenheitToCelsius(float farenheit)
+        public static string ConvertFahrenheitToCelsius(string farenheit)
         {
-            return ((farenheit - 32) / 1.8f).ToString();
+            float value = float.Parse(farenheit);
+            return ((value - 32) / 1.8f).ToString();
         }
-        string ConvertCelsiusToFarenheit(float celsius)
+        public static string ConvertCelsiusToFahrenheit(string celsius)
         {
-            return ((celsius * 1.8f) + 32).ToString();
+            float value = float.Parse(celsius);
+            return ((value * 1.8f) + 32).ToString();
         }
-        string ConvertKelvinToFarenheit(float kelvin)
+        public static string ConvertKelvinToFahrenheit(string kelvin)
         {
-            return ((kelvin - 273.15f) * 1.8f + 32).ToString();
+            float value = float.Parse(kelvin);
+            return ((value - 273.15f) * 1.8f + 32).ToString();
         }
-        string ConvertFarenheitToKelvin(float farenheit)
+        public static string ConvertFahrenheitToKelvin(string farenheit)
         {
-            return ((farenheit - 32) * (5f / 9f) + 273.15f).ToString();
+            float value = float.Parse(farenheit);
+            return ((value - 32) * (5f / 9f) + 273.15f).ToString();
         }
 
-      
+        public static string ConvertKelvinToCelsius(string kelvin)
+        {
+            return ConvertFahrenheitToCelsius(ConvertKelvinToFahrenheit(kelvin));
+        }
 
+        public static string ConvertCelsiusToKelvin(string celsius)
+        {
+            return ConvertFahrenheitToKelvin(ConvertCelsiusToFahrenheit(celsius));
+        }
 
     }
 }
