@@ -18,15 +18,15 @@ namespace UnitsConverter_Bootcamp.Enums
 
         public enum Distance
         {
-            Metro = 1,
-            Kilometro = 2,
-            Centimetro = 3
+            Meter = 1,
+            Kilometer = 2,
+            Centimeter = 3
         }
 
         public enum Potence
         {
             Decimal = 1,
-            Binario = 2,
+            Binary = 2,
             Octal = 3
         }
     }
