@@ -40,30 +40,29 @@ namespace UnitsConverter_Bootcamp.Class
 
         #endregion Temperature
 
-
         #region Distance
-        static string ConvertMeterToCentimeter(string meters)
+        public static string ConvertMeterToCentimeter(string meters)
         {
             return  (Validations.ConvertStringToFloat(meters)* 100).ToString();
         }
-        static string ConvertCentimeterToMeter(string centimer)
+        public static string ConvertCentimeterToMeter(string centimer)
         {
             return (Validations.ConvertStringToFloat(centimer) / 100).ToString();
         }
-        static string ConvertMeterToKilometer(string meters)
+        public static string ConvertMeterToKilometer(string meters)
         {
             return (Validations.ConvertStringToFloat(meters) / 1000).ToString();
         }
-        static string ConvertKilometerToMeter(string kilometer)
+        public static string ConvertKilometerToMeter(string kilometer)
         {
             return (Validations.ConvertStringToFloat(kilometer) * 1000).ToString();
         }
-        static string ConvertKilometerToCentimeter(string kilometer)
+        public static string ConvertKilometerToCentimeter(string kilometer)
         {
             float value = Validations.ConvertStringToFloat(kilometer);
             return (value * 100000).ToString();
         }
-        static string ConvertCentimeterToKilometer(string kilometer)
+        public static string ConvertCentimeterToKilometer(string kilometer)
         {
             float value = Validations.ConvertStringToFloat(kilometer);
             return (value / 100000).ToString();
