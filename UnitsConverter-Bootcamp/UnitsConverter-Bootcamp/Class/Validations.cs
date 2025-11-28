@@ -54,5 +54,41 @@ namespace UnitsConverter_Bootcamp.Class
                 }
             }
         }
+
+        /// <summary>
+        /// Check if the input string is a binary number; if not, throw an exception.
+        /// </summary>
+        /// <param name="input">string to check</param>
+        /// <exception cref="FormatException"></exception>
+        public static void CheckInputIsBinaryNumber(string input)
+        {
+            char[] chars = input.ToCharArray();
+
+            foreach(char c in chars)
+            {
+                if(c != '0' || c != '1')
+                {
+                    throw new FormatException("\nThe binary numbers can only has '1' and '0'");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Check if the input string is a octal number; if not, throw an exception.
+        /// </summary>
+        /// <param name="input">string to check</param>
+        /// <exception cref="FormatException"></exception>
+        public static void CheckInputIsOctal(string input)
+        {
+            char[] chars = input.ToCharArray();
+
+            foreach (char c in chars)
+            {
+                if(c - '0' > 7 ||  c - '1' < 0)
+                {
+                    throw new FormatException("\nThe octal numbers can only have number between '0' and '7'");
+                }
+            }
+        }
     }
 }
